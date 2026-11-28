@@ -1,5 +1,6 @@
 package com.kumo.kumo_java.stores;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.modelmapper.ModelMapper;
@@ -78,6 +79,7 @@ public class StoresService {
 		
 		StoresEntity stores = convertToEntity(storeDto);
 		stores.setMerchant(merchant);
+		stores.setCreatedAt(LocalDateTime.now());
 		StoresEntity savedStore = storesRepo.save(stores);
 		
 		return convertToData(savedStore);

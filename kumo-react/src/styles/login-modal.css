@@ -156,3 +156,35 @@
   }
 }
 
+.login-forgot {
+  display: block;
+  margin: 8px 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b69555;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color .2s;
+}
+.login-forgot:hover:not(:disabled) { color: #ddb154; text-decoration: underline; }
+.login-forgot:focus-visible { outline: 2px solid #ddb154; outline-offset: 3px; }
+.login-forgot:disabled { cursor: wait; opacity: .72; }
+
+.login-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b69555;
+  font: 6px var(--mono);
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: color .2s;
+}
+.login-back:hover:not(:disabled) { color: #ddb154; }
+.login-back:focus-visible { outline: 2px solid #ddb154; outline-offset: 3px; }
+.login-back:disabled { cursor: wait; opacity: .72; }

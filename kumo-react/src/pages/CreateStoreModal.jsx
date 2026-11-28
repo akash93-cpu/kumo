@@ -107,7 +107,7 @@ export default function CreateStoreModal({ trigger, open, onOpenChange, onSucces
     try {
       const baseUrl = 'http://localhost:8080';
 
-      const response = await fetch(`${baseUrl}/create-store`, {
+      const response = await fetch(`${baseUrl}/stores/create-store`, {
         method: 'POST',
         credentials: 'include',
         headers: {

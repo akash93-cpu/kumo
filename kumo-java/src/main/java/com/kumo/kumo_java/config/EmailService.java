@@ -1,31 +1,33 @@
-package com.kumo.kumo_java.token;
+package com.kumo.kumo_java.config;
+
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
 import org.hibernate.boot.model.naming.IllegalIdentifierException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 
 import lombok.AllArgsConstructor;
 
 @Service
 @AllArgsConstructor
 public class EmailService {
+	
 	private final JavaMailSender mailSender;
 	
 	@Async
 	public void sendSimpleEmail(String to, String token) {
-		
 		try {
 			SimpleMailMessage message = new SimpleMailMessage();
 			
 			message.setTo(to);
 			message.setFrom("akash.sonlall99@gmail.com");
-			message.setSubject("Please confirm your user email");
+			message.setSubject("Kumo Support - Please confirm your user email");
             String body = """
 
-                    Hello from Kumo Spring Team!
+                    Hello from the Kumo Team!
                     Please use the following link to verify your email:
 
                     http://localhost:8080/confirm-token?token=%s
@@ -43,7 +45,6 @@ public class EmailService {
 	
 	@Async
 	public void sendResetEmail(String to, String token) {
-		
 		try {
 			SimpleMailMessage message = new SimpleMailMessage();
 			
@@ -53,7 +54,7 @@ public class EmailService {
 			
             String body = """
 
-                    Hello from Java Spring Team!
+                    Hello from the Kumo Team!
                     You have requested to reset your password:
 
                     http://localhost:5173/reset-password?token=%s&email=%s
@@ -68,6 +69,7 @@ public class EmailService {
 			e.printStackTrace();
 			throw new IllegalIdentifierException("Cannot send email!");
 		}
+		
 	}
 
 }

@@ -31,7 +31,12 @@
 .product-foot strong { font: 700 18px var(--display); letter-spacing: -.05em; color: #91713b; }
 .stock { color: #5f7a4a; font-size: 10px; }
 .stock.out { color: #a2503f; }
-
+/* Delete action */
+.product-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+.delete-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; color: #fff; background: #c62828; border: 1px solid #c62828; border-radius: 0; font: 600 11px var(--body); letter-spacing: .02em; cursor: pointer; transition: background .2s, border-color .2s; }
+.delete-btn:hover:not(:disabled) { background: #a81f1f; border-color: #a81f1f; }
+.delete-btn:focus-visible { outline: 2px solid #c62828; outline-offset: 2px; }
+.delete-btn:disabled { opacity: .6; cursor: not-allowed; }
 /* Pagination */
 .pagination { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--hairline); }
 .pagination-count { color: #77756d; font: 9px var(--mono); letter-spacing: .08em; }

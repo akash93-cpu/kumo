@@ -9,7 +9,7 @@ const STORES_PATH = '/stores/list-store';
 const ADD_PRODUCT_PATH = '/products/add-product';
 
 // Change these to whatever values your backend expects for `status`.
-const STATUS_OPTIONS = ['ACTIVE', 'DRAFT', 'INACTIVE'];
+const STATUS_OPTIONS = ['IN STOCK', 'ORDERED', 'INACTIVE'];
 
 const EMPTY_FORM = {
   productName: '',

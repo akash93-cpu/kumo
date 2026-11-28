@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
-
+import ForgotPasswordModal from "./ForgotPasswordModal.jsx";
 import '../styles/login-modal.css';
 
 function validate(email, password) {
@@ -39,7 +39,7 @@ export default function LoginModal({ trigger, open, onOpenChange, onSuccess }) {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null);
   const [loading, setLoading] = useState(false);
-
+  const [forgotOpen, setForgotOpen] = useState(false);
   const activeRequest = useRef(null);
   const closeTimer = useRef(null);
 
@@ -83,6 +83,11 @@ export default function LoginModal({ trigger, open, onOpenChange, onSuccess }) {
 
     setDialogOpen(nextOpen);
   };
+
+const handleForgotPassword = () => {
+  handleOpenChange(false); // close login (aborts requests, clears password/errors)
+  setForgotOpen(true);
+};
 
   const submit = async (event) => {
     event.preventDefault();
@@ -196,7 +201,8 @@ export default function LoginModal({ trigger, open, onOpenChange, onSuccess }) {
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               handleOpenChange(false);
-              }}}>
+            }
+          }}>
           <div
             className="login-dialog-content"
             role="dialog"
@@ -294,7 +300,7 @@ export default function LoginModal({ trigger, open, onOpenChange, onSuccess }) {
                     aria-describedby={
                       errors.email ? 'login-email-error' : undefined
                     }
-                    data-testid="input-login-email"/>
+                    data-testid="input-login-email" />
 
                   {errors.email && (
                     <span
@@ -334,7 +340,7 @@ export default function LoginModal({ trigger, open, onOpenChange, onSuccess }) {
                       aria-describedby={
                         errors.password ? 'login-password-error' : undefined
                       }
-                      data-testid="input-login-password"/>
+                      data-testid="input-login-password" />
 
                     <button
                       type="button"
@@ -358,6 +364,16 @@ export default function LoginModal({ trigger, open, onOpenChange, onSuccess }) {
                       data-testid="error-login-password">
                       {errors.password}
                     </span>
+                  )}
+                  {accountType === 'merchant' && (
+                    <button
+                      type="button"
+                      className="login-forgot"
+                      onClick={handleForgotPassword}
+                      disabled={loading}
+                      data-testid="button-login-forgot-password">
+                      Forgot password?
+                    </button>
                   )}
                 </div>
 
@@ -399,6 +415,15 @@ export default function LoginModal({ trigger, open, onOpenChange, onSuccess }) {
         </div>,
         document.body
       )}
+      <ForgotPasswordModal
+  open={forgotOpen}
+  onOpenChange={setForgotOpen}
+  initialEmail={email}
+  onBackToLogin={() => {
+    setForgotOpen(false);
+    setDialogOpen(true);
+  }}
+/>
     </>
   );
 }
