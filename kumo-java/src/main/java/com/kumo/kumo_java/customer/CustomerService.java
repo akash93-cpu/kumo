@@ -9,7 +9,6 @@ import com.kumo.kumo_java.exceptions.BadRequestException;
 import com.kumo.kumo_java.merchant.MerchantRepo;
 
 import lombok.AllArgsConstructor;
-import lombok.experimental.var;
 
 @AllArgsConstructor
 @Service
@@ -27,7 +26,6 @@ public class CustomerService {
 		return mapper.map(convertToData, CustomerEntity.class);
 	}
 
-	@SuppressWarnings("deprecation")
 	public CustomerDTO createCustomer(CustomerDTO customerDto, String password) throws NoSuchAlgorithmException {
 
 		// this method will create the user in the system but will not enable the user

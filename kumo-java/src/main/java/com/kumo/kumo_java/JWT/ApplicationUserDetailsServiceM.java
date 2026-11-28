@@ -13,7 +13,6 @@ import com.kumo.kumo_java.merchant.MerchantEntity;
 import com.kumo.kumo_java.merchant.MerchantService;
 
 import lombok.AllArgsConstructor;
-import lombok.experimental.var;
 
 @Service
 @AllArgsConstructor

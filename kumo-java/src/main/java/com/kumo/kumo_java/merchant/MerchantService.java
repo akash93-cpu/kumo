@@ -17,7 +17,6 @@ import com.kumo.kumo_java.token.TokenServiceMerchant;
 
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
-import lombok.experimental.var;
 
 @AllArgsConstructor
 @Service
@@ -55,7 +54,6 @@ public class MerchantService {
 		repositoryM.deleteByEmail(email);
 	}
 	
-	@SuppressWarnings("deprecation")
 	public MerchantDTO createMerchant(MerchantDTO merchantDto, String password) throws NoSuchAlgorithmException {
 		
 		// this method will create the user in the system but will not enable the user
