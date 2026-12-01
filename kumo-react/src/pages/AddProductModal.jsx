@@ -154,7 +154,7 @@ function AddProductModal({ open, onOpenChange, onProductAdded }) {
       const payload = {
         // ProductsDto marks productId as @NotNull, so we generate one here.
         // If your backend generates it, remove this line and the @NotNull on the DTO.
-        productId: crypto.randomUUID(),
+        // productId: generateUUID(),
         storeId,
         productName: form.productName.trim(),
         description: form.description.trim(),

@@ -17,8 +17,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class ProductsDto {
 	
-	@NotNull(message = "Please enter a valid UUID!")
-	private UUID productId;
+//	@NotNull(message = "Please enter a valid UUID!") -- remove for potential security risks
+//	private UUID productId;
 	
     @NotNull(message = "No store id provided!")
     @Positive(message = "Store ID must be greater than 0!")
