@@ -13,7 +13,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import '../styles/view-store-modal.css';
 
-const DEFAULT_URL = 'http://localhost:8080/stores/list-store';
+const API_URL = import.meta.env.VITE_API_URL;
+const DEFAULT_URL = `${API_URL}/stores/list-store`;
 
 function formatDate(value) {
   if (!value) return '—';

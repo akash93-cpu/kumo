@@ -15,7 +15,7 @@ export default function ResetPassword () {
   const [params] = useSearchParams();
   const token = params.get('token');
   const email = params.get('email');
-
+  const API_URL = import.meta.env.VITE_API_URL;
   const submit = async (e) => {
     e.preventDefault();
 
@@ -32,7 +32,7 @@ export default function ResetPassword () {
     setStatus(null);
 
     try {
-      const res = await fetch('http://localhost:8080/reset-password', {
+      const res = await fetch(`${API_URL}/reset-password`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({ token, email, password })

@@ -105,7 +105,7 @@ export default function CreateStoreModal({ trigger, open, onOpenChange, onSucces
     activeRequest.current = controller;
 
     try {
-      const baseUrl = 'http://localhost:8080';
+      const baseUrl = import.meta.env.VITE_API_URL;
 
       const response = await fetch(`${baseUrl}/stores/create-store`, {
         method: 'POST',

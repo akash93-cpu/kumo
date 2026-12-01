@@ -65,14 +65,14 @@ function RegisterForm({ role }) {
   const nav = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [isError, setIsError] = useState(false);
-
+  const API_URL = import.meta.env.VITE_API_URL
   const handleSubmitMerchant = async () => {
     setSubmitting(true);
     setNotice('');
     setIsError(false);
 
     try {
-      const response = await fetch('http://localhost:8080/create-merchant', {
+      const response = await fetch(`${API_URL}/create-merchant`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

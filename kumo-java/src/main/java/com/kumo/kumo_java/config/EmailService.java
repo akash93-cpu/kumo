@@ -30,7 +30,7 @@ public class EmailService {
                     Hello from the Kumo Team!
                     Please use the following link to verify your email:
 
-                    http://localhost:8080/confirm-token?token=%s
+                    http://13.48.201.255:8080/confirm-token?token=%s
                     
                     Please note -> You have 15 minutes to verify your account once you get this email.
                     """.formatted(token);
@@ -57,7 +57,7 @@ public class EmailService {
                     Hello from the Kumo Team!
                     You have requested to reset your password:
 
-                    http://localhost:5173/reset-password?token=%s&email=%s
+                    http://13.48.201.255:5173/reset-password?token=%s&email=%s
                     
                     Please note -> You have 15 minutes to change your password once you get this email.
                     """.formatted(token, URLEncoder.encode(to, StandardCharsets.UTF_8));

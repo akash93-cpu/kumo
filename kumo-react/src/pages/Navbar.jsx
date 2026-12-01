@@ -38,7 +38,7 @@ export default function NavigationBar() {
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
     const closeMenu = () => setMenuOpen(false);
-    const baseUrl = 'http://localhost:8080';
+    const baseUrl = import.meta.env.VITE_API_URL;
     // Fetch the logged-in user's name from GET /user-name
     const fetchUserName = useCallback(async () => {
         try {

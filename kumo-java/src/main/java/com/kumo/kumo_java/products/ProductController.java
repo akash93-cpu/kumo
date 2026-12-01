@@ -28,7 +28,7 @@ public class ProductController {
 	
 	@PostMapping("/add-product")
 	@PreAuthorize("isAuthenticated()")
-	@CrossOrigin(origins="http://localhost:5173")
+//	@CrossOrigin(origins="http://13.48.201.255:5173")
 	@ResponseStatus(HttpStatus.CREATED)
 	public ProductsDto addProduct(@Valid @RequestBody ProductsDto productsDto) throws
 	NoSuchAlgorithmException {
@@ -37,7 +37,7 @@ public class ProductController {
 	
 	@GetMapping("/get-all-products/{storeId}")
 	@PreAuthorize("isAuthenticated()")
-	@CrossOrigin(origins="http://localhost:5173")
+//	@CrossOrigin(origins="http://13.48.201.255:5173")
 	@ResponseStatus(HttpStatus.OK)
 	public List<ProductsDto> getAllProducts(@PathVariable int storeId) {
 		return prodServ.getAllProductsInStore(storeId);
@@ -45,7 +45,7 @@ public class ProductController {
 	
 	@DeleteMapping("/remove-product/{id}")
 	@PreAuthorize("isAuthenticated()")
-	@CrossOrigin(origins="http://localhost:5173")
+//	@CrossOrigin(origins="http://13.48.201.255:5173")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void deleteByProductId(@PathVariable("id") UUID id) {
 		prodServ.removeProductById(id);

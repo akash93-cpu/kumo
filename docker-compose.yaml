@@ -31,7 +31,7 @@ services:
       - ./kumo-react:/kumo-react       # match WORKDIR in Dockerfile
       - /kumo-react/node_modules          # preserve container node_modules
     environment:
-      - VITE_API_URL=http://localhost:8080
+      - VITE_API_URL=http://13.48.201.255:8080
       - CHOKIDAR_USEPOLLING=true             # needed for Vite hot reload in Docker
     depends_on:
       - app

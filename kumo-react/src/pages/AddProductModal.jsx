@@ -4,7 +4,7 @@ import '../styles/add-product-style.css';
 import { createPortal } from 'react-dom';
 
 // ---- Config -------------------------------------------------------------
-const API_BASE = 'http://localhost:8080';
+const API_BASE = import.meta.env.VITE_API_URL;
 const STORES_PATH = '/stores/list-store';
 const ADD_PRODUCT_PATH = '/products/add-product';
 

@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, PackageOpen, Trash2 } from 'lucide-react';
 import '../styles/view-products-style.css';
 
 // ---- Config -------------------------------------------------------------
-const API_BASE = 'http://localhost:8080';
+const API_BASE = import.meta.env.VITE_API_URL;
 const PAGE_SIZE_OPTIONS = [10, 20, 30]; // 30 is the maximum
 const DEFAULT_PAGE_SIZE = 10;
 
@@ -37,7 +37,7 @@ async function getJson(path) {
   if (res.status === 401 || res.status === 403) {
     throw new Error('You’re not signed in, or this session has expired.');
   }
-  if (!res.ok) throw new Error(`Request failed (${res.status}) for ${path}`);
+  if (res.status === 500) throw new Error(`There seems to be no products in your store.`);
   return res.json();
 
 }

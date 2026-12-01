@@ -25,7 +25,7 @@ public class MerchantController {
 	private final MerchantService service;
 	
 	@PostMapping("/create-merchant")
-	@CrossOrigin(origins="http://localhost:5173")
+//	@CrossOrigin(origins="http://13.48.201.255:5173")
 	@ResponseStatus(HttpStatus.CREATED)
 	public MerchantDTO createMerchant(@Valid @RequestBody MerchantDTO merchantDTO) throws NoSuchAlgorithmException {		
 		return service.createMerchant(merchantDTO, merchantDTO.getPassword());

@@ -27,7 +27,7 @@ public class AuthenticateController {
 	private final ApplicationUserDetailsServiceM merchantM;
 	
 	@PostMapping("/login")
-	@CrossOrigin(origins="http://localhost:5173")
+//	@CrossOrigin(origins="http://13.48.201.255:5173")
 	@ResponseStatus(HttpStatus.CREATED)
 	public void authenticate(@RequestBody AuthRequest req, HttpServletResponse response) throws Exception {
 		
@@ -62,7 +62,7 @@ public class AuthenticateController {
 	}
 	
 	@GetMapping("/get-email")
-	@CrossOrigin(origins="http://localhost:5173")
+//	@CrossOrigin(origins="http://13.48.201.255:5173")
 	public String getUserEmail(HttpServletRequest req) {
 		String jwtString = null;
 		if (req.getCookies() != null) {
@@ -79,7 +79,7 @@ public class AuthenticateController {
 	}
 	
 	@GetMapping("/user-name")
-	@CrossOrigin(origins="http://localhost:5173")
+//	@CrossOrigin(origins="http://13.48.201.255:5173")
 	public String getUsernameToken(HttpServletRequest request) {
 		
 	    String jwt = null;
@@ -102,7 +102,7 @@ public class AuthenticateController {
 	}	
 	
 	@GetMapping("/merchant-id")
-	@CrossOrigin(origins="http://localhost:5173")
+//	@CrossOrigin(origins="http://13.48.201.255:5173")
 	public int getMerchantId(HttpServletRequest req) {
 	    String jwt = null;
 	    if (req.getCookies() != null) {
@@ -123,7 +123,7 @@ public class AuthenticateController {
 	}
 	
 	@DeleteMapping("/logout")
-	@CrossOrigin(origins="http://localhost:5173")
+//	@CrossOrigin(origins="http://13.48.201.255:5173")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void logout(HttpServletResponse res) {
 		

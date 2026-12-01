@@ -15,7 +15,7 @@ public class CorsConfig {
 		CorsConfiguration corsConfiguration = new CorsConfiguration();
 
 		corsConfiguration.setAllowCredentials(true);
-		corsConfiguration.setAllowedOrigins(Arrays.asList("http://localhost:5173"));
+		corsConfiguration.setAllowedOrigins(Arrays.asList("http://localhost:5173", "http://13.48.201.255:5173"));
 		corsConfiguration.setAllowedHeaders(
 				Arrays.asList(
 						"Origin",

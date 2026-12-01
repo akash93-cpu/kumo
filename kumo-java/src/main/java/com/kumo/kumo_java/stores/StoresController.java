@@ -27,7 +27,7 @@ public class StoresController {
 	
 	@PostMapping("/create-store")
 	@ResponseStatus(HttpStatus.CREATED)
-	@CrossOrigin(origins="http://localhost:5173")
+	
 	@PreAuthorize("isAuthenticated()")
 	public StoreDto createStore(@Valid @RequestBody StoreDto storeDto, HttpServletRequest req) throws NoSuchAlgorithmException {
 		return service.createStore(storeDto, req);
@@ -35,7 +35,7 @@ public class StoresController {
 	
 	@GetMapping("/list-store")
 	@PreAuthorize("isAuthenticated()")
-	@CrossOrigin(origins="http://localhost:5173")
+	
 	@ResponseStatus(HttpStatus.OK)
 	public List<StoresEntity> returnMyStore(HttpServletRequest req) {
 		return service.listMyStore(req);
@@ -43,7 +43,7 @@ public class StoresController {
 	
 	@DeleteMapping("/delete-store/{id}")
 	@PreAuthorize("isAuthenticated()")
-	@CrossOrigin(origins="http://localhost:5173")
+	
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void deleteByStoreId(HttpServletRequest req) {
 		service.removeStoreById(req);
